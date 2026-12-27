@@ -1,24 +1,24 @@
-# International Customer Data Cleaning (Excel)
+# International Customer Master Data Cleaning
 
-A documented, 12-stage data-cleaning workflow in **Microsoft Excel** that profiles, standardizes, and validates **5,250** international customer records while preserving all raw rows for auditability.
-
----
-
-## Project Summary
-* **Dataset:** 5,250 customer records across 14 source fields (`Customer_ID` through `Marketing_Opt_In`).
-* **Zero Silent Deletions:** All 5,250 rows remain in `Cleaned_Data` (`5,250 raw = 5,250 cleaned`), with **1,061** flagged duplicate/contact-match rows staged in `Review_Log` for manual adjudication.
-* **Audit & Documentation:** Includes `Quality_Dashboard`, `Assumptions_Log`, `Review_Log`, `Raw_Data`, and reference tabs (`Profiling Report`, `Project_Brief`, `Task_List`, `Data_Dictionary`).
+An auditable **Microsoft Excel** workflow for profiling, standardizing, and validating **5,250** international customer records while preserving raw source data and isolating records that require manual review.
 
 ---
 
-## Quality Dashboard
-![Quality Dashboard](images/quality_dashboard.png)
+## Overview
+* **Scope:** 5,250 customer records across 14 source attributes (`Customer_ID` through `Marketing_Opt_In`).
+* **Non-Destructive Auditability:** All 5,250 records remain in `Cleaned_Data` (`5,250` raw = `5,250` cleaned), with **1,061** duplicate, conflicting-ID, or contact-match candidates staged in `Review_Log` rather than silently merged or deleted.
+* **Workbook Structure:** Includes `Quality_Dashboard`, `Cleaned_Data`, `Review_Log`, `Assumptions_Log`, `Raw_Data`, and reference tabs (`Profiling Report`, `Project_Brief`, `Task_List`, `Data_Dictionary`).
+
+---
+
+## Data Quality Summary
+![Quality Dashboard](images/quality_dashboard_2.png)
 
 | Metric | Value |
 | :--- | :--- |
 | **Total Raw Rows** | 5,250 |
 | **Total Cleaned Rows** | 5,250 |
-| **Valid Emails %** | 93.54% (4,911 valid) |
+| **Valid Emails %** | 94% (4,911 valid) |
 | **Invalid / Missing Emails** | 339 |
 | **Missing Phones** | 321 |
 | **Unparsed / Partial Dates** | 1,436 |
@@ -30,22 +30,37 @@ A documented, 12-stage data-cleaning workflow in **Microsoft Excel** that profil
 
 ---
 
-## Key Cleaning Steps
-1. **Standardization:** Trimmed whitespace and normalized text, country variants, customer statuses, channels, and opt-in labels.
-2. **Validation Flags:** Added Excel formulas for `Email_Status`, `Phone_Status` (international `+` prefix check without rewriting raw entries), `Date_Parse_Flag`, `Numeric_Flag`, `Missing_Flag`, and `Business_Rule_Flag`.
-3. **Duplicate Detection:** Built a 14-column `Exact_dup_Check` alongside `Duplicate_Customer_ID`, `Duplicate_Email`, and `Duplicate_Phone` flags feeding into `Duplicate_Status`.
-4. **Reconciliation:** Verified row counts and formula accuracy across all tabs (`5,250` raw = `5,250` cleaned; `1,061` flagged = `1,061` in `Review_Log`).
+## Key Methodology & Rules
+* **Standardization:** Trims extra whitespace and standardizes country labels, customer statuses, acquisition channels, and marketing opt-in values while leaving ambiguous or missing values unfabricated.
+* **Validation & Business-Rule Flags:** Uses Excel checks to classify email status, international `+` phone format (`Valid Format` vs. `Needs Review` / `Missing` without rewriting raw strings), date parsing, numeric anomalies/outliers, missing fields, and date-order or future-date rules.
+* **Duplicate & Review Governance:** Evaluates exact row matches alongside `Customer_ID`, email, and phone duplicates to route non-unique records into `Review_Log` for review.
+* **Reconciliation:** Cross-checks row counts and summary metrics across tabs so reporting reflects explicit rules documented in `Assumptions_Log`.
 
 ---
 
-## Data Previews & Assumptions Log
+## Workbook Previews & Assumptions
 ![Raw Data Preview](images/raw_data_preview.png)
 
-![Cleaned Data Preview](images/cleaned_data_preview.png)
+![Cleaned Data Preview](images/cleaned_data_preview_2.png)
 
-![Assumptions Log](images/assumptions_log.png)
+![Assumptions Log](images/assumptions_log_2.png)
 
 ---
 
-## How to Open
-Download `international_customer_data_cleaning.xlsx`, open it in Excel, and press **`F9`** (or **Data → Refresh All**) if you want to refresh formula calculations.
+## Usage
+Download `international_customer_data_cleaning.xlsx` and open it in Microsoft Excel. Press **`F9`** (or go to **Data → Refresh All**) to recalculate workbook formulas.
+```[cite: 5, 6, 7, 8]
+
+---
+
+### Quick Questions to Tailor This Further
+1. **Who is the primary audience for this repository?**
+   * **A:** Data analyst / BI hiring managers & recruiters
+   * **B:** Coursework, bootcamp, or technical portfolio showcase
+   * **C:** Internal or team reference documentation
+2. **How detailed should the `README.md` be?**
+   * **A:** Concise executive overview (like the version above)
+   * **B:** Detailed breakdown including exact column definitions, formula logic, and reconciliation notes
+3. **Do you want me to generate a downloadable `README.md` file or add a brief "Limitations & Next Steps" section?**
+   * **A:** Yes, include a short "Limitations & Next Steps" section
+   * **B:** No, keep it focused on what is already built in the workbook
