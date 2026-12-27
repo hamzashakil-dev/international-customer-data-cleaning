@@ -49,6 +49,3 @@ An auditable **Microsoft Excel** workflow for profiling, standardizing, and vali
 
 ## Usage
 Download `international_customer_data_cleaning.xlsx` and open it in Microsoft Excel. Press **`F9`** (or go to **Data → Refresh All**) to recalculate workbook formulas.
-```[cite: 5, 6, 7, 8]
-
----
