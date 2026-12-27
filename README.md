@@ -52,15 +52,3 @@ Download `international_customer_data_cleaning.xlsx` and open it in Microsoft Ex
 ```[cite: 5, 6, 7, 8]
 
 ---
-
-### Quick Questions to Tailor This Further
-1. **Who is the primary audience for this repository?**
-   * **A:** Data analyst / BI hiring managers & recruiters
-   * **B:** Coursework, bootcamp, or technical portfolio showcase
-   * **C:** Internal or team reference documentation
-2. **How detailed should the `README.md` be?**
-   * **A:** Concise executive overview (like the version above)
-   * **B:** Detailed breakdown including exact column definitions, formula logic, and reconciliation notes
-3. **Do you want me to generate a downloadable `README.md` file or add a brief "Limitations & Next Steps" section?**
-   * **A:** Yes, include a short "Limitations & Next Steps" section
-   * **B:** No, keep it focused on what is already built in the workbook
