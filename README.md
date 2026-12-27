@@ -12,7 +12,7 @@ An auditable **Microsoft Excel** workflow for profiling, standardizing, and vali
 ---
 
 ## Data Quality Summary
-![Quality Dashboard](images/quality_dashboard_2.png)
+![Quality Dashboard](images/quality_dashboard.png)
 
 | Metric | Value |
 | :--- | :--- |
@@ -41,9 +41,9 @@ An auditable **Microsoft Excel** workflow for profiling, standardizing, and vali
 ## Workbook Previews & Assumptions
 ![Raw Data Preview](images/raw_data_preview.png)
 
-![Cleaned Data Preview](images/cleaned_data_preview_2.png)
+![Cleaned Data Preview](images/cleaned_data_preview.png)
 
-![Assumptions Log](images/assumptions_log_2.png)
+![Assumptions Log](images/assumptions_log.png)
 
 ---
 
